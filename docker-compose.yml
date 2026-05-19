@@ -1,0 +1,43 @@
+### project/docker-compose.yml
+version: '3.8'
+
+services:
+  # Container Module A: PostgreSQL Relational Database Service
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: text2sql_postgres_container
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-classicmodels}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql
+    networks:
+      - pipeline_network
+
+  # Container Module B: Streamlit Web UI Application Service
+  streamlit_app:
+    build: .
+    container_name: text2sql_streamlit_container
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    env_file:
+      - .env
+    depends_on:
+      - postgres_db
+    command: streamlit run streamlit_app.py --server.port=8501 --server.address=0.0.0.0
+    networks:
+      - pipeline_network
+
+volumes:
+  pgdata:
+
+networks:
+  pipeline_network:
+    driver: bridge

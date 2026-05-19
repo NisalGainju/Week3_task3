@@ -1,0 +1,51 @@
+Question,Generated SQL,Compiled Successfully,Execution Accuracy (EX),Retry Triggered,Final Status
+List all products,"SELECT ""productCode"", ""productName"", ""productLine"", ""productScale"", ""productVendor"", ""productDescription"", ""quantityInStock"", ""buyPrice"", ""MSRP"" FROM ""products""",Yes,MISMATCH ❌,No,SUCCESS
+Get all customers,"SELECT ""customerNumber"", ""customerName"", ""contactLastName"", ""contactFirstName"", ""phone"", ""addressLine1"", ""addressLine2"", ""city"", ""state"", ""postalCode"", ""country"", ""salesRepEmployeeNumber"", ""creditLimit"" FROM ""customers""",Yes,MISMATCH ❌,No,SUCCESS
+Show all orders,"SELECT * FROM ""orders""",Yes,MISMATCH ❌,No,SUCCESS
+List all employees,"SELECT ""employeeNumber"", ""lastName"", ""firstName"", ""extension"", ""email"", ""officeCode"", ""reportsTo"", ""jobTitle"" FROM ""employees""",Yes,MATCH ✅,No,SUCCESS
+Get all offices,"SELECT ""officeCode"", ""city"", ""phone"", ""addressLine1"", ""addressLine2"", ""state"", ""country"", ""postalCode"", ""territory"" FROM ""offices""",Yes,MATCH ✅,No,SUCCESS
+Show all product lines,"SELECT ""productLine"", ""textDescription"", ""htmlDescription"", ""image"" FROM ""productlines""",Yes,MATCH ✅,No,SUCCESS
+List all payments,"SELECT ""customerNumber"", ""checkNumber"", ""paymentDate"", ""amount"" FROM ""payments""",Yes,MISMATCH ❌,No,SUCCESS
+Get product names and prices,"SELECT ""productName"", ""buyPrice"" FROM ""products""",Yes,MISMATCH ❌,No,SUCCESS
+Get customer names and cities,"SELECT ""customerName"", ""city"" FROM ""customers""",Yes,MATCH ✅,No,SUCCESS
+List employee first and last names,"SELECT ""firstName"", ""lastName"" FROM ""employees""",Yes,MATCH ✅,No,SUCCESS
+Get all order dates,"SELECT ""orderDate"" FROM ""orders""",Yes,MISMATCH ❌,No,SUCCESS
+Show product vendor list,"SELECT DISTINCT ""productVendor"" FROM ""products""",Yes,MATCH ✅,No,SUCCESS
+Get all product codes,"SELECT ""productCode"" FROM ""products""",Yes,MATCH ✅,No,SUCCESS
+List all countries from offices,"SELECT DISTINCT ""country"" FROM ""offices""",Yes,MATCH ✅,No,SUCCESS
+Show all order statuses,"SELECT DISTINCT ""status"" FROM ""orders""",Yes,MATCH ✅,No,SUCCESS
+Get all payment amounts,"SELECT ""amount"" FROM ""payments""",Yes,MISMATCH ❌,No,SUCCESS
+List all job titles,"SELECT DISTINCT ""jobTitle"" FROM ""employees""",Yes,MATCH ✅,No,SUCCESS
+Get customer phone numbers,"SELECT ""phone"" FROM ""customers""",Yes,MATCH ✅,No,SUCCESS
+Show product MSRP values,"SELECT ""MSRP"" FROM ""products""",Yes,MISMATCH ❌,No,SUCCESS
+List order numbers,"SELECT ""orderNumber"" FROM ""orders""",Yes,MATCH ✅,No,SUCCESS
+Get orders with customer names,"SELECT ""orders"".""orderNumber"", ""customers"".""customerName"" FROM ""orders"" JOIN ""customers"" ON ""orders"".""customerNumber"" = ""customers"".""customerNumber""",Yes,MATCH ✅,No,SUCCESS
+Get employees with office city,"SELECT ""employees"".""firstName"", ""employees"".""lastName"", ""offices"".""city"" FROM ""employees"" JOIN ""offices"" ON ""employees"".""officeCode"" = ""offices"".""officeCode""",Yes,MATCH ✅,No,SUCCESS
+Get payments with customer names,"SELECT ""payments"".""customerNumber"", ""payments"".""checkNumber"", ""payments"".""paymentDate"", ""payments"".""amount"", ""customers"".""customerName"" FROM ""payments"" JOIN ""customers"" ON ""payments"".""customerNumber"" = ""customers"".""customerNumber""",Yes,MISMATCH ❌,No,SUCCESS
+Get order details with product names,"SELECT ""orderdetails"".""orderNumber"", ""orderdetails"".""productCode"", ""orderdetails"".""quantityOrdered"", ""orderdetails"".""priceEach"", ""orderdetails"".""orderLineNumber"", ""products"".""productName"" FROM ""orderdetails"" JOIN ""products"" ON ""orderdetails"".""productCode"" = ""products"".""productCode""",Yes,MISMATCH ❌,No,SUCCESS
+Get products with product line description,"SELECT ""products"".""productName"", ""productlines"".""textDescription"" FROM ""products"" JOIN ""productlines"" ON ""products"".""productLine"" = ""productlines"".""productLine""",Yes,MATCH ✅,No,SUCCESS
+Get customers with sales rep names,"SELECT ""customers"".""customerName"", ""employees"".""firstName"", ""employees"".""lastName"" FROM ""customers"" JOIN ""employees"" ON ""customers"".""salesRepEmployeeNumber"" = ""employees"".""employeeNumber""",Yes,MATCH ✅,No,SUCCESS
+Get orders with customer city,"SELECT ""orders"".""orderNumber"", ""customers"".""city"" FROM ""orders"" JOIN ""customers"" ON ""orders"".""customerNumber"" = ""customers"".""customerNumber""",Yes,MATCH ✅,No,SUCCESS
+Get employees and their manager,"SELECT ""e1"".""firstName"", ""e1"".""lastName"", ""e2"".""firstName"" AS ""managerFirstName"", ""e2"".""lastName"" AS ""managerLastName"" FROM ""employees"" AS ""e1"" LEFT JOIN ""employees"" AS ""e2"" ON ""e1"".""reportsTo"" = ""e2"".""employeeNumber""",Yes,MISMATCH ❌,No,SUCCESS
+Get orderdetails with product vendor,"SELECT ""orderdetails"".""orderNumber"", ""orderdetails"".""productCode"", ""orderdetails"".""quantityOrdered"", ""orderdetails"".""priceEach"", ""orderdetails"".""orderLineNumber"", ""products"".""productVendor"" FROM ""orderdetails"" JOIN ""products"" ON ""orderdetails"".""productCode"" = ""products"".""productCode""",Yes,MISMATCH ❌,No,SUCCESS
+Get payments with customer country,"SELECT ""payments"".""customerNumber"", ""payments"".""checkNumber"", ""payments"".""paymentDate"", ""payments"".""amount"", ""customers"".""country"" FROM ""payments"" JOIN ""customers"" ON ""payments"".""customerNumber"" = ""customers"".""customerNumber""",Yes,MISMATCH ❌,No,SUCCESS
+Count customers per country,"SELECT ""country"", COUNT(""customerNumber"") FROM ""customers"" GROUP BY ""country""",Yes,MATCH ✅,No,SUCCESS
+Total payments per customer,"SELECT ""customers"".""customerName"", SUM(""payments"".""amount"") FROM ""customers"" JOIN ""payments"" ON ""customers"".""customerNumber"" = ""payments"".""customerNumber"" GROUP BY ""customers"".""customerName""",Yes,MISMATCH ❌,No,SUCCESS
+Number of orders per status,"SELECT ""status"", COUNT(""orderNumber"") FROM ""orders"" GROUP BY ""status""",Yes,MATCH ✅,No,SUCCESS
+Products per product line,"SELECT ""productlines"".""productLine"", COUNT(""products"".""productCode"") FROM ""productlines"" JOIN ""products"" ON ""productlines"".""productLine"" = ""products"".""productLine"" GROUP BY ""productlines"".""productLine""",Yes,MISMATCH ❌,No,SUCCESS
+Employees per office,"SELECT ""offices"".""city"", COUNT(""employees"".""employeeNumber"") FROM ""offices"" JOIN ""employees"" ON ""offices"".""officeCode"" = ""employees"".""officeCode"" GROUP BY ""offices"".""city""",Yes,MISMATCH ❌,No,SUCCESS
+Total stock per product vendor,"SELECT ""productVendor"", SUM(""quantityInStock"") FROM ""products"" GROUP BY ""productVendor""",Yes,MATCH ✅,No,SUCCESS
+Average buy price per product line,"SELECT ""productlines"".""productLine"", AVG(""products"".""buyPrice"") FROM ""productlines"" JOIN ""products"" ON ""productlines"".""productLine"" = ""products"".""productLine"" GROUP BY ""productlines"".""productLine""",Yes,MISMATCH ❌,No,SUCCESS
+Orders per customer,"SELECT ""customers"".""customerName"", COUNT(""orders"".""orderNumber"") FROM ""customers"" JOIN ""orders"" ON ""customers"".""customerNumber"" = ""orders"".""customerNumber"" GROUP BY ""customers"".""customerName""",Yes,MISMATCH ❌,No,SUCCESS
+Max MSRP per product line,"SELECT ""productLine"", MAX(""MSRP"") FROM ""products"" GROUP BY ""productLine""",Yes,MISMATCH ❌,No,SUCCESS
+Min buy price per vendor,"SELECT ""productVendor"", MIN(""buyPrice"") FROM ""products"" GROUP BY ""productVendor""",Yes,MISMATCH ❌,No,SUCCESS
+Total number of customers,"SELECT COUNT(""customerNumber"") FROM ""customers""",Yes,MATCH ✅,No,SUCCESS
+Total number of products,"SELECT COUNT(""productCode"") FROM ""products""",Yes,MATCH ✅,No,SUCCESS
+Total revenue from payments,"SELECT SUM(""amount"") FROM ""payments""",Yes,MISMATCH ❌,No,SUCCESS
+Average product price,"SELECT AVG(""buyPrice"") FROM ""products""",Yes,MISMATCH ❌,No,SUCCESS
+Max payment amount,"SELECT MAX(""amount"") FROM ""payments""",Yes,MISMATCH ❌,No,SUCCESS
+Min payment amount,"SELECT MIN(""amount"") FROM ""payments""",Yes,MISMATCH ❌,No,SUCCESS
+Count total orders,"SELECT COUNT(""orderNumber"") FROM ""orders""",Yes,MATCH ✅,No,SUCCESS
+Total quantity in stock,"SELECT SUM(""quantityInStock"") FROM ""products""",Yes,MATCH ✅,No,SUCCESS
+Average MSRP,"SELECT AVG(""MSRP"") FROM ""products""",Yes,MISMATCH ❌,No,SUCCESS
+Number of employees,"SELECT COUNT(""employeeNumber"") FROM ""employees""",Yes,MATCH ✅,No,SUCCESS

@@ -1,0 +1,25 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.env
+
+# Logs and runtime files
+logs/
+*.log
+
+# SQLite / local DB files
+*.db
+*.sqlite3
+
+# IDE/editor files
+.vscode/
+*.swp
+*.swo
+
+# Streamlit and other temp files
+*.tmp
+*.cache
